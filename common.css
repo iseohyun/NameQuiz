@@ -3229,7 +3229,7 @@ textarea,
   }
 }
 
-/* 강조색(설정의 테마색). 기본은 분홍, html[data-accent] 로 바꾼다. 바탕(--bg-gradient)과 글자색은 그대로. QuizApp Common GUI 「테마색」 */
+/* 강조색(설정의 테마색). 기본은 분홍, html[data-accent] 로 바꾼다. 바탕(--bg-gradient)과 글자색은 그대로. QuizQuiz 계열 「테마색」 */
 :root, html[data-accent="pink"] {
   --accent: #ec4899;
   --accent-light: #f472b6;
@@ -3458,7 +3458,7 @@ html[data-accent="orange"] {
   line-height: 1.4;
 }
 
-/* ===== 전체 화면 설정·리더보드·학습현황·도움말과 도구 줄 (CharQuiz 와 같은 모양, QuizApp Common GUI) ===== */
+/* ===== 전체 화면 설정·리더보드·학습현황·도움말과 도구 줄 (CharQuiz 와 같은 모양, QuizQuiz 계열) ===== */
 /* 헤더 설정 톱니의 new 점과 설정 화면 앱 정보 아이콘의 새 버전 점 */
 .setting-new-dot {
   position: absolute;
@@ -3600,7 +3600,7 @@ html[data-accent="orange"] {
   display: none !important;
 }
 
-/* 학습 결과표 (QuizApp Common GUI 「학습 결과」) */
+/* 학습 결과표 (QuizQuiz 계열 「학습 결과」) */
 .info-overlay-body {
   padding: 12px 16px 16px;
   overflow-y: auto;
@@ -3789,7 +3789,7 @@ html[data-accent="orange"] {
   line-height: 1;
 }
 
-/* 설정 묶음(접고 펼치기). QuizApp Common GUI 「설정」 */
+/* 설정 묶음(접고 펼치기). QuizQuiz 계열 「설정」 */
 .setting-group {
   border: 1px solid #e2e8f0;
   border-radius: 12px;

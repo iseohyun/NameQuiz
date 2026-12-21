@@ -18,11 +18,11 @@
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   <script>
     window.APP_VERSION = "v1.0.0";
-    // 이 앱이 따르는 QuizApp Common GUI 판 (iseohyun.com 의 column/ai/quizapp-common-gui). 도움말 맨 아래에 보여 준다
-    window.QUIZAPP_GUI_VERSION = "v0.2.0";
+    // 이 앱이 따르는 QuizQuiz 계열 판 (iseohyun.com 의 sh-standard/webapp-common-gui/series/quizquiz). 도움말 맨 아래에 보여 준다
+    window.QUIZAPP_GUI_VERSION = "v0.3.0";
     // 테마색(강조색)을 설정을 읽기 전부터 적용한다 (main.js 의 applyAccentColor 가 적어 둠)
     try { document.documentElement.dataset.accent = localStorage.getItem("NAMEQUIZ_ACCENT") || "pink"; } catch (e) { /* 무시 */ }
-    window.CACHE_BUST = "20261121v2";
+    window.CACHE_BUST = "20261221v1";
 
     const cssLink = document.createElement("link");
     cssLink.rel = "stylesheet";

@@ -187,7 +187,7 @@ function startInfoCardFloatingChars() {
   applyWeatherToInfoCard();
 }
 
-/* ---------- 계절 무대 위의 날씨 (QuizApp Common GUI 「계절·날씨 무대」) ---------- */
+/* ---------- 계절 무대 위의 날씨 (QuizQuiz 계열 「계절·날씨 무대」) ---------- */
 let infoCardWeather = null;
 let weatherRequested = false;
 
@@ -899,7 +899,7 @@ async function startQuizSession() {
   currentPool = initSessionPool(domain, dbData, progressPlan, userConfig.MAX_POOL_SIZE, seasonFilter);
 
   // 복습은 항상 포함: 시즌을 골라 두었어도 다른 시즌의 복습 때가 된 캐릭터를 함께 낸다(새 캐릭터는 고른 시즌에서만).
-  // 풀이 넘치면 복습 캐릭터를 먼저 남긴다. (QuizApp Common GUI 「복습은 항상 포함」)
+  // 풀이 넘치면 복습 캐릭터를 먼저 남긴다. (QuizQuiz 계열 「복습은 항상 포함」)
   if (seasonFilter !== 'all') {
     const dueElsewhere = initSessionPool(domain, dbData, false, 9999, 'all')
       .filter((item) => item.isEligibleForPromotion && !currentPool.some((p) => p.charId === item.charId));
@@ -1691,7 +1691,7 @@ window.toggleQuizDirection = function () {
 /* ==========================================================================
    원격 모달 마운트 (progress, setting, leaderboard, help, login)
    ========================================================================== */
-/* ---------- 학습 결과표 (QuizApp Common GUI 「학습 결과」) ---------- */
+/* ---------- 학습 결과표 (QuizQuiz 계열 「학습 결과」) ---------- */
 let sessionStartSnapshot = {}; // 학습 시작 때 캐릭터별 {stage, hadHistory, avgBefore}
 
 /** 최근 응답 속도 평균(초). 기록이 없으면 null */
@@ -1779,7 +1779,7 @@ function showStudySummary() {
   document.body.appendChild(overlay);
 }
 
-/* ---------- 콤보 기록 (QuizApp Common GUI 「콤보 기록」) ---------- */
+/* ---------- 콤보 기록 (QuizQuiz 계열 「콤보 기록」) ---------- */
 let comboState = { current: 0, best: 0, bestAt: null }; // 판·날짜가 바뀌어도 이어지는 연속 정답과 역대 최대
 let comboRange = 'week';
 
@@ -2020,7 +2020,7 @@ async function openRemoteModalPopup(viewName, options = {}) {
         <div class="app-version-box">
           <div><span>프로그램 버전</span><b>NameQuiz ${window.APP_VERSION || '-'}</b></div>
           <div><span>빌드</span><b>${window.CACHE_BUST || '-'}</b></div>
-          <div><span>QuizApp Common GUI</span><b>${window.QUIZAPP_GUI_VERSION || '-'}</b></div>
+          <div><span>QuizQuiz 계열</span><b>${window.QUIZAPP_GUI_VERSION || '-'}</b></div>
         </div>`);
     }
 

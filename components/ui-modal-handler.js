@@ -356,7 +356,7 @@ export function renderProgressTable(domain = 'sanrio', domainProgress = {}, seas
     }
 
     card.title = `${meta.koName}${meta.season ? ` (${meta.season})` : ''} — 클릭하여 상세 프로필 및 해금/초기화`;
-    // 짧게 누르면 상세 프로필, 길게 누르면 그 캐릭터의 힌트 목록 (QuizApp Common GUI 「학습현황」)
+    // 짧게 누르면 상세 프로필, 길게 누르면 그 캐릭터의 힌트 목록 (QuizQuiz 계열 「학습현황」)
     bindLongPress(card, () => openHintListModal(domain, meta.koName));
     card.onclick = () => {
       if (card.dataset.longPressed === '1') {

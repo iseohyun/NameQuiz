@@ -2,7 +2,7 @@
  * @file components/weather-layer.js
  * @description 처음 화면 안내 카드의 계절 무대(seasonal-stage.js) 위에 지금 날씨를 겹치는 얇은 층.
  * 비·뇌우 = 빗줄기(뇌우는 가끔 번쩍) · 눈 = 눈송이 · 흐림 = 구름 · 안개 = 뿌연 막 · 맑음 = 햇빛(밤에는 별).
- * 날씨는 season-weather.js 가 IP 위치로 짐작한다(위치 권한 없음). QuizApp Common GUI 「계절·날씨 무대」.
+ * 날씨는 season-weather.js 가 IP 위치로 짐작한다(위치 권한 없음). QuizQuiz 계열 「계절·날씨 무대」.
  * 카드가 화면에서 사라지면 스스로 멈춘다. 움직임 줄이기 설정이면 한 장면만 그린다.
  */
 

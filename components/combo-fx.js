@@ -2,7 +2,7 @@
  * @file components/combo-fx.js
  * @description 학습 모드 연속 정답 「Combo」 효과. 정답을 2번 이상 이어서 맞히면 화면 가운데에 「N COMBO!」가 튀어 오르고 사라진다.
  * 5·10·20·30… 연속이면 더 크게 띄운다. 틀리면 이어진 수가 끊긴다(세션 기록의 끝에서부터 센다).
- * QuizApp Common GUI 「Combo」 규칙과 같은 모양이며 CharQuiz·NameQuiz 에 같은 파일이 있다.
+ * QuizQuiz 계열 「Combo」 규칙과 같은 모양이며 CharQuiz·NameQuiz 에 같은 파일이 있다.
  */
 
 const MIN_COMBO = 2;
