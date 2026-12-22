@@ -13,6 +13,9 @@
 
 | 항목 ID | 판 | 결정 | 날짜 | 메모 |
 | :--- | :--- | :--- | :--- | :--- |
+| auto-manual-version-sync | 다음 판(미정) | 적용 | 2026-12-22 | 유휴 시점 항상 자동 업데이트 + 도움말 버전 박스 클릭 수동 맞춤 (components/update-checker.js, main.js) |
+| byos-data-standard | 다음 판(미정) | 적용 | 2026-12-22 | components/byos-core.js, components/byos-deck-store.js로 BYOS 로컬 IndexedDB + 서버 기본 정보 병렬 연동 |
+| share-sheet-owner-and-mode | 다음 판(미정) | 적용 | 2026-12-22 | components/deck-studio-ui.js 공유 서랍(원본 사용자 · 업링크 새로고침/끊기 · 링크/파일복사 · 100% 폭 공유/취소) |
 | series | v0.7.0 | 적용 | 2026-12-21 | 옛 계열 기록 `quizapp-common-gui.md`를 이 파일의 「계열」 · 「계열 판」 줄과 「계열 항목」 표로 합치고 지움. 도움말의 판 줄 이름 · 코드 주석을 QuizQuiz 계열로 |
 | screen-axis | v0.7.0 | 해당 없음 | 2026-12-21 | 화면 틀(레일 · 패널) 없음 |
 | shared-files | v0.7.0 | 보류 | 2026-12-21 | tokens.css는 쓰지 않음(퀴즈 앱은 자체 색 · 테마 체계(계열 accent-color). Common 토큰 · 테마로 옮기는 일은 따로 정함). 역할 아이콘 짝 `icon-roles.json`만 받음 |
@@ -67,6 +70,8 @@
 
 | 항목 ID | 판 | 결정 | 날짜 | 메모 |
 | :--- | :--- | :--- | :--- | :--- |
+| quiz-auto-manual-update | 다음 판(미정) | 적용 | 2026-12-22 | 유휴 시점 자동 맞춤(항상 적용) + 도움말 .app-version-box 클릭 수동 맞춤 |
+| quiz-byos-parallel | 다음 판(미정) | 적용 | 2026-12-22 | 커스텀 문제집 제작·공유 스튜디오(deck-studio-ui.js), 불변 UUID 추적, #s/q/·#s/z/·#s/gd/·#s/url/ 수신 |
 | series-quizquiz | v0.3.0 | 적용 | 2026-12-21 | Common `series`와 함께. 도움말 맨 아래 판 줄 이름을 「QuizQuiz 계열」로, `window.QUIZAPP_GUI_VERSION`을 v0.3.0으로 |
 | quiz-base | v0.1.0 | 적용 | 2026-11-19 | 전체 화면 설정·리더보드·학습현황·도움말과 설정 도구 줄(알림함·도움말·공유·설치), 톱니 new 점(헤더 종은 뺌), 학습 결과표, 30초 타임어택(질문 방식이면 교차로 냄), 도감 캐릭터 길게 누르기로 힌트. 그림 문제·질문 퀴즈·상세 프로필·기록 뒤 리더보드 강조는 NameQuiz 고유로 유지. 설정의 접는 묶음은 아직 아님 |
 | firebase-shared | v0.1.0 | 적용 | 2026-11-19 | quizquiz-quiz, namequiz_* 순위 |

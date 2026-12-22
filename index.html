@@ -22,7 +22,7 @@
     window.QUIZAPP_GUI_VERSION = "v0.3.0";
     // 테마색(강조색)을 설정을 읽기 전부터 적용한다 (main.js 의 applyAccentColor 가 적어 둠)
     try { document.documentElement.dataset.accent = localStorage.getItem("NAMEQUIZ_ACCENT") || "pink"; } catch (e) { /* 무시 */ }
-    window.CACHE_BUST = "20261221v1";
+    window.CACHE_BUST = "20261222v1";
 
     const cssLink = document.createElement("link");
     cssLink.rel = "stylesheet";
@@ -35,10 +35,13 @@
         "adaptive-progress",
         "app-config",
         "auth-handler",
+        "byos-core",
+        "byos-deck-store",
         "character-data",
         "combo-fx",
         "date-utils",
         "db-handler",
+        "deck-studio-ui",
         "engine",
         "firebase-config",
         "keybind-manager",
@@ -101,6 +104,9 @@
       </div>
 
       <div class="user-info-right">
+        <div class="menu-item" onclick="popupDeckStudio()" title="내 문제집 · 만들기">
+          <span class="material-symbols-outlined">library_add</span>
+        </div>
         <div class="menu-item" onclick="popupLeaderboard()" title="리더보드">
           <span class="material-symbols-outlined">leaderboard</span>
           <span class="keybind-badge" id="kb-badge-popupLeaderboard">5</span>
