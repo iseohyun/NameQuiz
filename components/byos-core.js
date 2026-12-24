@@ -243,23 +243,61 @@ export async function loadSharedJson(refOrString, opts = {}) {
   } else if (ref.type === 'gd') {
     if (!/^[A-Za-z0-9_-]{8,128}$/.test(ref.value)) throw new Error('올바르지 않은 Google Drive 파일 ID입니다.');
     const baseUrl = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(ref.value)}`;
+    const cacheKey = `sh_byos_gd_cache_v1:${ref.value}`;
     let res = null;
-    // Bearer 토큰과 API Key를 동시 전송하면 키 제한(API_KEY_SERVICE_BLOCKED)으로 본인 토큰까지 차단되므로 분리 호출한다.
+    let lastErr = null;
+    // 1) 로그인 본인/지정 계정: Bearer 토큰만으로 직접 조회 (?key= 동시 전송 금지)
     if (opts.accessToken) {
-      res = await fetch(`${baseUrl}?alt=media`, {
-        headers: { Authorization: `Bearer ${opts.accessToken}` },
-      });
+      try {
+        res = await fetch(`${baseUrl}?alt=media`, {
+          headers: { Authorization: `Bearer ${opts.accessToken}` },
+        });
+      } catch (err) {
+        lastErr = err;
+      }
     }
-    if ((!res || (!res.ok && (res.status === 401 || res.status === 403 || res.status === 404))) && opts.gdriveApiKey) {
-      const params = new URLSearchParams({ alt: 'media', key: opts.gdriveApiKey });
-      const pubRes = await fetch(`${baseUrl}?${params}`);
-      if (pubRes.ok || !res) res = pubRes;
+    // 2) 비로그인 공개 조회(또는 Bearer 401/403/404): 무상태 CDN 중계 프록시 우선
+    const proxyUrl = opts.gdriveProxyUrl === undefined ? 'https://sh-byos-proxy.iseohyun.workers.dev' : opts.gdriveProxyUrl;
+    if ((!res || (!res.ok && (res.status === 401 || res.status === 403 || res.status === 404))) && proxyUrl) {
+      try {
+        const proxyBase = String(proxyUrl).replace(/\/+$/, '');
+        const proxyRes = await fetch(`${proxyBase}/gd/${encodeURIComponent(ref.value)}`, { cache: 'no-cache' });
+        if (proxyRes.ok || !res) res = proxyRes;
+      } catch (err) {
+        lastErr = err;
+      }
     }
-    if (!res) {
-      res = await fetch(`${baseUrl}?alt=media`);
+    // 3) 프록시 미설정 또는 실패 시 공개 API Key 직접 조회 폴백
+    if ((!res || (!res.ok && (res.status === 401 || res.status === 403 || res.status === 404 || res.status >= 500))) && opts.gdriveApiKey) {
+      try {
+        const params = new URLSearchParams({ alt: 'media', key: opts.gdriveApiKey });
+        const pubRes = await fetch(`${baseUrl}?${params}`);
+        if (pubRes.ok || !res) res = pubRes;
+      } catch (err) {
+        lastErr = err;
+      }
     }
-    if (!res.ok) throw new Error(`Google Drive 공유 파일을 읽지 못했습니다 (HTTP ${res.status}).`);
-    doc = await res.json();
+    if (res && res.ok) {
+      doc = await res.json();
+      try {
+        if (typeof localStorage !== 'undefined') localStorage.setItem(cacheKey, JSON.stringify(doc));
+      } catch (_) {}
+    } else {
+      let cached = null;
+      try {
+        if (typeof localStorage !== 'undefined') {
+          const raw = localStorage.getItem(cacheKey);
+          if (raw) cached = JSON.parse(raw);
+        }
+      } catch (_) {}
+      if (cached && (!res || res.status !== 404)) {
+        doc = cached;
+      } else if (res) {
+        throw new Error(`Google Drive 공유 파일을 읽지 못했습니다 (HTTP ${res.status}).`);
+      } else {
+        throw lastErr || new Error('Google Drive 공유 파일을 읽지 못했습니다.');
+      }
+    }
   } else if (ref.type === 'od') {
     const headers = opts.accessToken ? { Authorization: `Bearer ${opts.accessToken}` } : {};
     const res = await fetch(`https://graph.microsoft.com/v1.0/shares/u!${encodeURIComponent(ref.value)}/driveItem/content`, { headers });
